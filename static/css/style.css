@@ -254,6 +254,10 @@ main {
   transform: rotate(30deg);
 }
 
+.enhance-btn:disabled .spinner {
+  opacity: 1 !important;
+}
+
 .enhance-btn:disabled {
   opacity: 0.4;
   cursor: wait;

@@ -13,6 +13,8 @@ const RATIO_TO_SIZE = {
 
 // 增强提示词
 const enhanceBtn = document.getElementById('enhance-btn');
+const ENHANCE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275 1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>';
+
 enhanceBtn.addEventListener('click', async () => {
   const prompt = document.getElementById('prompt').value.trim();
   if (!prompt) {
@@ -20,6 +22,8 @@ enhanceBtn.addEventListener('click', async () => {
     return;
   }
   enhanceBtn.disabled = true;
+  const spinner = '<span class="spinner" style="width:16px;height:16px;"></span>';
+  enhanceBtn.querySelector('svg').outerHTML = spinner;
 
   try {
     const resp = await fetch('/api/enhance-prompt', {
@@ -37,6 +41,7 @@ enhanceBtn.addEventListener('click', async () => {
   } catch (err) {
     showStatus('网络错误：' + err.message, 'error');
   } finally {
+    enhanceBtn.querySelector('.spinner').outerHTML = ENHANCE_SVG;
     enhanceBtn.disabled = false;
   }
 });

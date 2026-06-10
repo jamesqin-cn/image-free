@@ -24,11 +24,14 @@ if lsof -ti :${APP_PORT:-8003} >/dev/null 2>&1; then
   sleep 1
 fi
 
-# 启动服务
+# 启动服务（前台运行）
 echo "Starting server on port ${APP_PORT:-8003}..."
 uvicorn main:app --host 0.0.0.0 --port "${APP_PORT:-8003}" --reload --workers 2 \
+  --reload-exclude 'scripts' \
+  --reload-exclude 'data' \
+  --reload-exclude 'logs' \
+  --reload-exclude '__pycache__' \
+  --reload-exclude '*.pyc' \
   --reload-include 'api/*.py' --reload-include 'services/*.py' --reload-include 'tasks/*.py' \
   --reload-include 'static/**/*.html' --reload-include 'static/**/*.css' --reload-include 'static/**/*.js' \
-  --reload-include 'main.py' --reload-include 'config.py' --reload-include 'models.py' --reload-include 'log_config.py' &
-echo $! > .venv/server.pid
-echo "Server started (PID $!). PID saved to .venv/server.pid"
+  --reload-include 'main.py' --reload-include 'config.py' --reload-include 'models.py' --reload-include 'log_config.py'
