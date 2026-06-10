@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment
+.env
+
+# Data
+data/*.sqlite
+data/*.db
+!data/.gitkeep
+
+# Logs
+logs/
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.duckdb/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PID files
+*.pid
+
+# CLAUDE
+.claude/settings.local.json

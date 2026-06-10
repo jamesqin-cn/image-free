@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Setup — Image Free</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<style>
+body {
+  align-items: center;
+  justify-content: center;
+}
+.setup-page .setup-wrap {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 24px;
+}
+.setup-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.setup-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+.setup-card .card-icon {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 12px;
+  animation: logo-rotate 20s linear infinite;
+  display: inline-block;
+  width: 100%;
+  color: var(--accent);
+}
+.setup-card h1 {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 6px;
+  letter-spacing: 0.08em;
+}
+.setup-card .subtitle {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  text-align: center;
+  margin-bottom: 28px;
+  letter-spacing: 0.04em;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-group label {
+  display: block;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+  letter-spacing: 0.03em;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.form-group input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.form-group input::placeholder {
+  color: var(--text-muted);
+}
+.setup-card .btn-submit {
+  width: 100%;
+  padding: 14px;
+  margin-top: 8px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.setup-card .btn-submit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: 12px;
+}
+.setup-card .btn-submit:hover::before { opacity: 1; }
+.setup-card .btn-submit:hover { color: var(--bg); border-color: var(--accent-strong); }
+.setup-card .btn-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+.setup-card .btn-submit:disabled::before { display: none; }
+.setup-card .btn-submit span { position: relative; z-index: 1; }
+</style>
+</head>
+<body class="setup-page">
+<div class="grain-overlay"></div>
+
+<div class="setup-wrap">
+  <div class="setup-card">
+    <div class="card-icon">◆</div>
+    <h1>配置 API</h1>
+    <p class="subtitle">开始创作前的初始化设置</p>
+
+    <form id="setup-form">
+      <div class="form-group">
+        <label for="api_base_url">API 地址</label>
+        <input id="api_base_url" type="text" placeholder="https://apihub.agnes-ai.com/v1"
+               value="https://apihub.agnes-ai.com/v1" required>
+      </div>
+
+      <div class="form-group">
+        <label for="api_key">API Key</label>
+        <input id="api_key" type="password" placeholder="请输入你的 API Key" required>
+      </div>
+
+      <div class="form-group">
+        <label for="image_model">图片模型</label>
+        <input id="image_model" type="text" placeholder="agnes-image-2.1-flash"
+               value="agnes-image-2.1-flash">
+      </div>
+
+      <div class="form-group">
+        <label for="text_model">文本模型</label>
+        <input id="text_model" type="text" placeholder="agnes-2.0-flash"
+               value="agnes-2.0-flash">
+      </div>
+
+      <div id="setup-status" class="status-msg"></div>
+
+      <button type="submit" class="btn-submit"><span>保存并继续</span></button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('setup-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const status = document.getElementById('setup-status');
+  const btn = e.target.querySelector('button');
+  btn.disabled = true;
+  btn.querySelector('span').textContent = '保存中...';
+  status.textContent = '';
+  status.className = 'status-msg';
+
+  const data = {
+    llm_base_url: document.getElementById('api_base_url').value.trim(),
+    llm_api_key: document.getElementById('api_key').value.trim(),
+    llm_image_model: document.getElementById('image_model').value.trim() || 'agnes-image-2.1-flash',
+    llm_text_model: document.getElementById('text_model').value.trim() || 'agnes-2.0-flash',
+  };
+
+  try {
+    const resp = await fetch('/api/setup', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data),
+    });
+    const result = await resp.json();
+    if (result.code === 0) {
+      status.textContent = '配置保存成功！';
+      status.className = 'status-msg success';
+      setTimeout(() => { window.location.replace('/?' + Date.now()); }, 500);
+    } else {
+      status.textContent = '保存失败，请重试';
+      status.className = 'status-msg error';
+    }
+  } catch (err) {
+    status.textContent = '网络错误：' + err.message;
+    status.className = 'status-msg error';
+  } finally {
+    btn.disabled = false;
+    btn.querySelector('span').textContent = '保存并继续';
+  }
+});
+</script>
+</body>
+</html>
