@@ -1,3 +1,6 @@
+import os
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
@@ -46,6 +49,7 @@ async def save_setup(data: dict):
     env_path = Path(__file__).parent / ".env"
     for key, value in data.items():
         set_key(str(env_path), key, str(value))
+        os.environ[key] = str(value)
 
     return {"code": 0, "message": "配置已保存", "data": None}
 

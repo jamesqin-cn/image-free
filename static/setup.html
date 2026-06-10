@@ -176,10 +176,10 @@ document.getElementById('setup-form').addEventListener('submit', async (e) => {
   status.className = 'status-msg';
 
   const data = {
-    llm_base_url: document.getElementById('api_base_url').value.trim(),
-    llm_api_key: document.getElementById('api_key').value.trim(),
-    llm_image_model: document.getElementById('image_model').value.trim() || 'agnes-image-2.1-flash',
-    llm_text_model: document.getElementById('text_model').value.trim() || 'agnes-2.0-flash',
+    LLM_BASE_URL: document.getElementById('api_base_url').value.trim(),
+    LLM_API_KEY: document.getElementById('api_key').value.trim(),
+    LLM_IMAGE_MODEL: document.getElementById('image_model').value.trim() || 'agnes-image-2.1-flash',
+    LLM_TEXT_MODEL: document.getElementById('text_model').value.trim() || 'agnes-2.0-flash',
   };
 
   try {
